@@ -13,10 +13,20 @@ const app = express();
 //  config:
 dotenv.config();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:5175",
+  ...(process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+
 //  middlewares:
 app.use(
   cors({
-    origin: ["https://budget-baby-nine.vercel.app"],
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
