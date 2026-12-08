@@ -58,13 +58,14 @@ export const signin = async (req, res, next) => {
     }
 
     const token = await genToken(user._id, user.userName, user.email);
+    const isProduction = process.env.NODE_ENV === "production";
 
     return res
       .status(200)
       .cookie("token", token, {
         httpOnly: true,
-        secure: false,
-        sameSite: "strict",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "strict",
         maxAge: 24 * 60 * 60 * 1000,
       })
       .json({
